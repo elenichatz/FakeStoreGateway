@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16
+    container_name: fakestore-postgres
+    environment:
+      POSTGRES_DB: fakestore
+      POSTGRES_USER: fakestore
+      POSTGRES_PASSWORD: fakestore
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fakestore -d fakestore"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  adminer:
+    image: adminer:latest
+    container_name: fakestore-adminer
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres_data:

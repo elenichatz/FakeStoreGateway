@@ -1,0 +1,51 @@
+# Build output
+bin/
+obj/
+out/
+
+# User/IDE files
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Rider
+*.DotSettings.user
+
+# Test and coverage
+TestResults/
+*.trx
+coverage/
+coverage*.json
+*.coverage
+*.coveragexml
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local database files
+*.db
+*.db-shm
+*.db-wal
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+secrets.json
+
+# NuGet
+*.nupkg
+packages/
+
+# Docker overrides
+docker-compose.override.yml
